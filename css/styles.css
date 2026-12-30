@@ -824,3 +824,109 @@ main, .site-footer { position: relative; z-index: 1; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+.teaser-stills { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.teaser-still { margin:0; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:#08090d; }
+.teaser-still img { display:block; width:100%; height:auto; }
+.teaser-note { margin:16px 0 0; }
+.teaser-note a { color:var(--mint); }
+@media (max-width:640px) { .teaser-stills { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } }
+
+/* v3: section pages built from the previous portfolio PDF */
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 4px; }
+.toc a {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--mute);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.toc a:hover { color: var(--ink); border-color: rgba(154, 240, 200, 0.45); }
+
+.piece { padding: 44px 0 8px; border-top: 1px solid var(--line); margin-top: 36px; scroll-margin-top: calc(var(--header) + 16px); }
+.piece-head { max-width: 760px; margin-bottom: 22px; }
+.piece h2 { margin: 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: -0.04em; line-height: 1.02; }
+.piece-kicker {
+  margin: 10px 0 0;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.piece-desc { margin: 14px 0 0; color: #d5dbe1; }
+.subhead { margin: 12px 0 0; font-weight: 600; }
+
+.subpiece { margin-top: 26px; }
+.subpiece h3 { margin: 0 0 4px; font-size: 20px; letter-spacing: -0.02em; }
+.subpiece p { margin: 0 0 14px; color: var(--mute); }
+
+.figure figcaption strong { display: block; color: var(--ink); font-weight: 500; }
+.figure figcaption span { display: block; margin-top: 2px; }
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.note { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--panel); }
+.note h3 {
+  margin: 0 0 8px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mint);
+  font-weight: 400;
+}
+.note p, .note ul { margin: 0; color: var(--mute); font-size: 15px; }
+.note ul { padding-left: 18px; }
+
+.gallery .figure img { object-fit: contain; }
+.chain-gallery { grid-template-columns: 1.1fr 0.9fr; }
+.chain-gallery .figure.tall { grid-row: span 2; }
+.chain-gallery .figure.tall button { height: calc(100% - 48px); }
+.web-gallery { grid-template-columns: 0.7fr 1.3fr; align-items: start; }
+
+.stills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.stills .figure button { background: #08090d; }
+.stills .figure img { width: 100%; height: auto; max-height: none; }
+.close-message {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+.close-message .figure { border: 0; background: transparent; }
+.close-copy h3 { margin: 0 0 6px; font-size: 18px; }
+.close-copy h3 + p { margin: 0 0 18px; }
+.close-copy p { color: var(--mute); margin: 0; }
+
+.ad-note { margin: 6px 0 0; max-width: 300px; color: var(--mute); font-size: 14px; }
+
+.project-nav { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); margin: 48px 0 56px; }
+.project-nav .next-project { border-top: 0; margin: 0; flex: 1; }
+.project-nav .next-project-right { justify-content: flex-end; text-align: right; }
+
+@media (max-width: 860px) {
+  .chain-gallery, .web-gallery { grid-template-columns: 1fr; }
+  .chain-gallery .figure.tall { grid-row: auto; }
+  .chain-gallery .figure.tall button { height: auto; }
+  .stills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .close-message { grid-template-columns: minmax(0, 160px) minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 560px) {
+  .close-message { grid-template-columns: 1fr; }
+  .close-message .figure { max-width: 200px; }
+  .project-nav { flex-direction: column; }
+  .project-nav .next-project-right { justify-content: flex-start; text-align: left; }
+}
